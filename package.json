@@ -1,0 +1,29 @@
+{
+  "name": "inventory-management-monorepo",
+  "private": true,
+  "version": "1.0.0",
+  "workspaces": [
+    "backend",
+    "frontend"
+  ],
+  "scripts": {
+    "dev": "concurrently -n BACKEND,FRONTEND -c yellow,cyan \"npm run dev:backend\" \"npm run dev:frontend\"",
+    "dev:backend": "npm --workspace backend run dev",
+    "dev:frontend": "npm --workspace frontend run dev",
+    "seed:admin": "npm --workspace backend run seed:admin",
+    "install:all": "npm --workspace backend install && npm --workspace frontend install"
+  },
+  "devDependencies": {
+    "concurrently": "^9.2.1"
+  },
+  "dependencies": {
+    "compression": "^1.8.1",
+    "cors": "^2.8.6",
+    "express": "^5.2.1",
+    "express-rate-limit": "^8.4.1",
+    "helmet": "^8.1.0",
+    "hpp": "^0.2.3",
+    "mongo-sanitize": "^1.1.0",
+    "morgan": "^1.10.1"
+  }
+}
